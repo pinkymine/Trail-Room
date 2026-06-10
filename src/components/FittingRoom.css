@@ -1,0 +1,1108 @@
+.fitting-room-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* Model scaling wrapper styles */
+.model-scaling-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Update model-view to accommodate scaling */
+.model-view {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+  overflow: hidden; /* Prevent scaled content from creating scrollbars */
+  position: relative;
+}
+
+.model-placeholder {
+  width: 300px;
+  height: 500px;
+  background-color: #474747;
+  border: 1px solid #ddd;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease; /* Smooth transitions for any changes */
+}
+
+/* Additional class for when shirt is selected to adjust positioning if needed */
+.shirt-selected .selected-shirt {
+  /* Fine-tune shirt positioning when scaled */
+  top: -7%;
+}
+
+.model-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* z-index: -100; */
+  background-size: cover;
+  background-position: center;
+  opacity: 1; /* Adjust opacity as needed */
+}
+
+.placeholder-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #999;
+  text-align: center;
+  width: 80%;
+  z-index: 1; /* Ensure text is above background */
+}
+
+
+.selected-shirt {
+  position: absolute;
+  top: -7.5%;
+  left: -6%;
+  width: 112%;
+  height: 50%;
+  object-fit: cover;
+  z-index: 100000; /* Increased z-index to ensure shirt appears in front */
+ 
+}
+
+/* Add a new class for when only shirt is selected (no pants) */
+.shirt-only .selected-shirt {
+  margin-bottom: -393px;
+}
+
+
+.selected-pants {
+  position: absolute;
+  top: 57%;
+  left: -5%;
+  width: 110%;
+  height: 80%;
+  object-fit: cover;
+  z-index: -5; /* Lower z-index than the shirt */
+  margin-top: -240px;
+}
+
+.selected-dress {
+  position: absolute;
+  top: 0%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 15; /* Highest z-index for dresses to appear over everything */
+}
+
+/* Enhanced Recommendations Styling */
+.recommendations-section {
+  margin: 30px 0;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.recommendations-section h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.recommendations-scroll-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.recommendations-container {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -ms-overflow-style: none;  /* Hide scrollbar in IE and Edge */
+  scrollbar-width: none;  /* Hide scrollbar in Firefox */
+  padding: 10px 5px;
+  scroll-snap-type: x mandatory;
+  gap: 20px;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.recommendations-container::-webkit-scrollbar {
+  display: none;
+}
+
+.recommended-item {
+  flex: 0 0 280px;
+  min-width: 280px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  margin-right: 5px;
+  background-color: white;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  scroll-snap-align: start;
+  position: relative;
+}
+
+.recommended-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.recommended-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.recommended-item .item-name {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.recommended-item .item-price {
+  color: #e63946;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.recommended-item .recommendation-message {
+  font-size: 0.9rem;
+  color: #666;
+  font-style: italic;
+  margin-bottom: 15px;
+  min-height: 40px;
+}
+
+.add-recommendation-btn {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  text-align: center;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.3s;
+}
+
+.add-recommendation-btn:hover {
+  background-color: #45a049;
+}
+
+.scroll-arrow {
+  position: absolute;
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid #ddd;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease;
+}
+
+.scroll-arrow:hover {
+  background-color: rgba(255, 255, 255, 1);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+.left-arrow {
+  left: -15px;
+}
+
+.right-arrow {
+  right: -15px;
+}
+
+
+
+
+/* Existing styles */
+.selection-area {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.item-selection {
+  flex: 1;
+  padding: 15px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+}
+
+.item-selection h2 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.items-container {
+  display: flex;
+  overflow-x: auto;
+  gap: 15px;
+  padding: 10px 0;
+}
+
+.no-items {
+  width: 100%;
+  text-align: center;
+  color: #999;
+  padding: 20px 0;
+}
+
+.item {
+  min-width: 150px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: white;
+}
+
+.item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.item.selected {
+  border-color: #4CAF50;
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+}
+
+.item img {
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.item p {
+  margin: 5px 0;
+  text-align: center;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.total-price {
+  margin-right: 20px;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.add-to-cart-btn {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #45a049;
+}
+
+.return-btn {
+  background-color: #f44336;
+  color: white;
+}
+
+.return-btn:hover {
+  background-color: #d32f2f;
+}
+
+
+
+
+
+/* Add this to your FittingRoom.css file */
+
+/* Skin tone selector styles */
+.skin-tone-selector {
+  margin: 15px 0;
+  padding: 10px;
+  border-radius: 8px;
+  background-color: #f5f5f5;
+}
+
+.skin-tone-selector h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.skin-tone-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.skin-tone-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.skin-tone-btn:hover {
+  transform: scale(1.1);
+}
+
+.skin-tone-btn.active {
+  border: 2px solid #4a90e2;
+  box-shadow: 0 0 5px rgba(74, 144, 226, 0.5);
+}
+
+/* Skin tone button colors */
+.skin-tone-btn.default {
+  background-color: #e0beaa;
+}
+
+.skin-tone-btn.light {
+  background-color: #f5e2d0;
+}
+
+.skin-tone-btn.medium {
+  background-color: #deb393;
+}
+
+.skin-tone-btn.olive {
+  background-color: #c19a78;
+}
+
+.skin-tone-btn.tan {
+  background-color: #b38867;
+}
+
+.skin-tone-btn.brown {
+  background-color: #8d5524;
+}
+
+.skin-tone-btn.dark {
+  background-color: #613d24;
+}
+
+.skin-tone-btn.deep {
+  background-color: #3d2314;
+}
+
+
+/* Make sure clothes appear above the background image */
+.selected-dress,
+.selected-shirt,
+.selected-pants {
+  position: relative;
+  z-index: 10;
+}
+
+
+
+
+
+/* Add these styles to your FittingRoom.css file */
+
+/* Loading overlay styles */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  gap: 20px;
+}
+
+.loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 6px solid #f3f3f3;
+  border-top: 6px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-progress {
+  width: 80%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.loading-bar {
+  width: 100%;
+  height: 10px;
+  background-color: #f3f3f3;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.loading-bar-fill {
+  height: 100%;
+  background-color: #3498db;
+  border-radius: 5px;
+  transition: width 0.3s ease;
+}
+
+.loading-progress p {
+  margin: 5px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+/* Content visibility classes */
+.fitting-room-content.hidden {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+}
+
+.fitting-room-content.visible {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.5s ease;
+}
+
+/* Enhanced styles for your existing components */
+.model-view img {
+  transition: opacity 0.3s ease;
+}
+
+.model-background {
+  transition: filter 0.3s ease;
+}
+
+/* Make sure your existing CSS is compatible with the new structure */
+.fitting-room-container {
+  position: relative;
+  min-height : 100vh;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Model Presets Section */
+.model-presets-section {
+  margin: 20px 0;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.model-presets-section h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #333;
+}
+
+.presets-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.preset-item {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.preset-btn {
+  padding: 8px 15px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.preset-btn:hover {
+  background-color: #f0f0f0;
+}
+
+.preset-btn.active {
+  background-color: #4a90e2;
+  color: white;
+  border-color: #4a90e2;
+}
+
+.delete-preset-btn {
+  background: none;
+  border: none;
+  color: #ff5252;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 5px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.preset-item:hover .delete-preset-btn {
+  opacity: 1;
+}
+
+/* Save New Preset Form */
+.save-preset-form {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+.save-preset-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.save-preset-btn {
+  padding: 8px 15px;
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.save-preset-btn:hover {
+  background-color: #3a7fcf;
+}
+
+.save-preset-btn:disabled {
+  background-color: #a0c0e4;
+  cursor: not-allowed;
+}
+
+/* Rest of FittingRoom styling */
+.fitting-room-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.header h2 {
+  margin: 0;
+  color: #333;
+}
+
+.back-button {
+  background: none;
+  border: none;
+  color: #4a90e2;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 30px;
+}
+
+.model-display {
+  background-color: #f5f5f5;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.model-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.control-panel {
+  background-color: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.control-panel h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #333;
+  font-size: 18px;
+}
+
+.control-group {
+  margin-bottom: 20px;
+}
+
+.control-group:last-child {
+  margin-bottom: 0;
+}
+
+.control-label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 500;
+  color: #555;
+}
+
+.dropdown-select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.slider-control {
+  width: 100%;
+}
+
+.slider-values {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #777;
+}
+
+.color-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.color-option {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.color-option:hover {
+  transform: scale(1.1);
+}
+
+.color-option.selected {
+  border-color: #333;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.action-button {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.try-on-button {
+  background-color: #4a90e2;
+  color: white;
+}
+
+.try-on-button:hover {
+  background-color: #3a7fcf;
+}
+
+.save-button {
+  background-color: #5cb85c;
+  color: white;
+}
+
+.save-button:hover {
+  background-color: #4cae4c;
+}
+
+/* Size Guide Modal */
+.size-guide-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: #4a90e2;
+  cursor: pointer;
+  font-size: 14px;
+  text-decoration: underline;
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: white;
+  border-radius: 8px;
+  padding: 25px;
+  width: 80%;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.close-modal-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #777;
+}
+
+.size-chart {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.size-chart th, .size-chart td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+
+.size-chart th {
+  background-color: #f5f5f5;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .model-display {
+    aspect-ratio: auto;
+    height: 400px;
+  }
+}
+
+
+/* Model overlay styles - improved version */
+.model-overlay {
+  position: absolute;
+  background-color: #f5f5f5;; /* Semi-transparent background */
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+  z-index: 50;
+  color: rgb(0, 0, 0);
+  font-size: 14px;
+  text-align: center;
+  padding: 10px;
+  opacity: 0; /* Hide by default */
+  pointer-events: none; /* Don't block clicks by default */
+}
+
+/* Top overlay - for when showing pants only */
+.top-overlay {
+  top: 0;
+  height: 43%; /* Cover top half when needed */
+  border-bottom: 2px dashed #000000;
+}
+
+/* Bottom overlay - for when showing shirts only */
+.bottom-overlay {
+  bottom: 0;
+  height: 43%; /* Cover bottom half when needed */
+  border-top: 2px dashed #000000;
+}
+
+/* Hide overlays when both items are present */
+.full-outfit .model-overlay {
+  height: 0;
+  opacity: 0;
+}
+
+/* When only shirt is selected - show bottom overlay */
+.shirt-only .bottom-overlay {
+  height: 43%;
+  opacity: 1;
+}
+
+/* When only pants are selected - show top overlay */
+.pants-only .top-overlay {
+  height: 43%;
+  opacity: 1;
+}
+
+/* Add overlay content styling */
+.overlay-content {
+  width: 100%;
+  padding: 15px;
+}
+
+/* Add icon style */
+.add-icon {
+  display: block;
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+/* Recommendation button inside overlay */
+.overlay-recommend-btn {
+  background-color: #4a90e2;
+  color: rgb(0, 0, 0);
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  pointer-events: auto; /* Make the button clickable */
+  transition: background-color 0.2s ease;
+}
+
+.overlay-recommend-btn:hover {
+  background-color: #3a7fcf;
+}
+
+/* When nothing is selected, show a message in the center */
+.model-placeholder:not(.shirt-only):not(.pants-only):not(.full-outfit)::after {
+  content: "Select items to see them here";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 16px;
+  text-align: center;
+  width: 80%;
+}
+/* Preset dropdown styles */
+.preset-dropdown-container {
+  position: relative;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.preset-dropdown-btn {
+  width: 100%;
+  padding: 10px 15px;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.preset-dropdown-content {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.preset-dropdown-item {
+  padding: 8px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.preset-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.preset-dropdown-item:hover {
+  background-color: #f8f9fa;
+}
+
+.add-preset {
+  padding: 12px 15px;
+  background-color: #f5f9ff;
+}
+
+.new-preset-form {
+  width: 100%;
+}
+
+.new-preset-form input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.preset-form-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.preset-form-buttons button {
+  flex: 1;
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 4px;
+}
+
+.preset-form-buttons button:first-child {
+  background-color: #4a90e2;
+  color: white;
+}
+
+.preset-form-buttons button:last-child {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.create-preset-btn {
+  width: 100%;
+  padding: 8px;
+  background: none;
+  border: 1px dashed #4a90e2;
+  border-radius: 4px;
+  color: #4a90e2;
+  font-size: 13px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.create-preset-btn:hover {
+  background-color: #f0f7ff;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
